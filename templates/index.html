@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automata Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="brand">⟡ AUTOMATA<span>ENGINE</span></div>
+    <div class="tag">THEORY OF COMPUTATION</div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="eyebrow">UNIVERSAL AUTOMATA CONVERSION & OPTIMIZATION</div>
+        <h1>From Expressions<br>to <span>Automata.</span></h1>
+        <p>Construct, convert, minimize and compare finite automata in one place.</p>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">01 / INPUT</div>
+                <h2>Regular Expression Converter</h2>
+            </div>
+            <span class="status">● ENGINE READY</span>
+        </div>
+
+        <label for="regex">Enter Regular Expression</label>
+        <input id="regex" type="text" placeholder="Example: (a+b)*abb">
+        <p class="hint">Operators: + for union, * for Kleene star, parentheses for grouping. Concatenation is implicit.</p>
+
+        <button onclick="convertRegex()">Generate Automata →</button>
+        <p id="message"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">02 / OUTPUT</div>
+                <h2>Conversion Results</h2>
+            </div>
+        </div>
+
+        <div class="result-grid">
+            <article class="result-card">
+                <h3>ε-NFA</h3>
+                <div id="nfaResult"></div>
+            </article>
+
+            <article class="result-card">
+                <h3>DFA</h3>
+                <div id="dfaResult"></div>
+            </article>
+
+            <article class="result-card">
+                <h3>Minimized DFA</h3>
+                <div id="minResult"></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel equivalence">
+        <div class="eyebrow">03 / VERIFICATION</div>
+        <h2>Language Equivalence Checker</h2>
+        <p>Enter two regular expressions to check whether they represent the same language.</p>
+
+        <label for="regex1">First Expression</label>
+        <input id="regex1" placeholder="Example: a+b">
+
+        <label for="regex2">Second Expression</label>
+        <input id="regex2" placeholder="Example: b+a">
+
+        <button onclick="checkEquivalence()">Compare Automata →</button>
+        <div id="equivalenceResult"></div>
+    </section>
+</main>
+
+<footer>UNIVERSAL AUTOMATA ENGINE · BUILT FOR THEORY OF COMPUTATION</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script></body>
+</html>

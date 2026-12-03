@@ -1,0 +1,400 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1020;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #26324b;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #818cf8;
+}
+
+.tag, .eyebrow {
+    color: #818cf8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+main {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 10px 55px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 20px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: #818cf8;
+}
+
+.hero p, .panel > p {
+    color: #9caac2;
+    line-height: 1.7;
+}
+
+.panel, .result-card {
+    background: #151e33;
+    border: 1px solid #293750;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 12px;
+}
+
+h2 {
+    margin-top: 10px;
+    font-size: 23px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 11px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    color: #cbd5e1;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #0b1020;
+    border: 1px solid #35445f;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #818cf8;
+}
+
+.hint {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+button {
+    background: #6366f1;
+    color: white;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+#message {
+    margin-top: 15px;
+    color: #a5b4fc;
+}
+
+.hidden {
+    display: none;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.result-card {
+    margin: 0;
+    padding: 20px;
+    min-width: 0;
+}
+
+.result-card h3 {
+    color: #a5b4fc;
+    margin-bottom: 20px;
+}
+
+.result-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.state-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0 22px;
+}
+
+.state {
+    background: #263653;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.state.final {
+    border: 1px solid #4ade80;
+    color: #4ade80;
+}
+
+.result-card h4 {
+    margin: 15px 0;
+    color: #a5b4fc;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th, td {
+    padding: 10px 7px;
+    text-align: left;
+    border-bottom: 1px solid #344158;
+}
+
+th {
+    color: #a5b4fc;
+}
+
+.equivalence {
+    margin-top: 45px;
+}
+
+.success, .failure {
+    padding: 16px;
+    margin-top: 20px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.success {
+    background: #123b30;
+    color: #4ade80;
+}
+
+.failure {
+    background: #451f2b;
+    color: #fda4af;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 850px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+}
+
+@media(max-width: 500px) {
+    .tag {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Automata State Diagram */
+
+.diagram-scroll {
+    width: 100%;
+    overflow: hidden;
+    margin: 18px 0 28px;
+    padding: 12px;
+    background: #0b1630;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+
+.automata-svg {
+    display: block;
+    width: 100%;
+    height: 300px;
+}
+
+@media (max-width: 768px) {
+    .automata-svg {
+        height: 240px;
+    }
+}
+
+/* ==============================
+   AUTOMATA DIAGRAM CONTROL PANEL
+   ============================== */
+
+.diagram-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #0b1630;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    margin: 18px 0 28px;
+}
+
+.diagram-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px;
+    background: #182238;
+    border-bottom: 1px solid #334155;
+}
+
+.diagram-toolbar button {
+    width: auto;
+    padding: 7px 12px;
+    margin: 0;
+    background: #253858;
+    color: #c7d2fe;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.diagram-toolbar button:hover {
+    background: #6366f1;
+    color: white;
+    border-color: #818cf8;
+}
+
+.zoom-level {
+    color: #a5b4fc;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.diagram-scroll {
+    width: 100%;
+    height: 340px;
+    box-sizing: border-box;
+    overflow: auto;
+    padding: 12px;
+    margin: 0;
+    border: none;
+    background: #0b1630;
+}
+
+.automata-svg {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 300px;
+    max-height: none;
+    margin: auto;
+}
+
+.result-card {
+    min-width: 0;
+}
+
+/* Fullscreen mode */
+
+.diagram-panel:fullscreen {
+    display: flex;
+    flex-direction: column;
+    background: #0b1630;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+.diagram-panel:fullscreen .diagram-scroll {
+    flex: 1;
+    height: auto;
+}
+
+.diagram-panel:fullscreen .automata-svg {
+    height: 100% !important;
+}
+
+/* Responsive results */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 1100px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
